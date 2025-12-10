@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tts-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: tts-app
+  template:
+    metadata:
+      labels:
+        app: tts-app
+    spec:
+      containers:
+        - name: tts-app
+          image: tts-app
+          imagePullPolicy: Never # Critical: Use local image
+          ports:
+            - containerPort: 8501
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          env:
+            - name: ELEVEN_LABS_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: tts-secret
+                  key: ELEVEN_LABS_API_KEY
